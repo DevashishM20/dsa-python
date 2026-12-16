@@ -1,0 +1,46 @@
+class Nodes:
+    def __init__(self,info,next=None):
+        self.info=info
+        self.next=next
+
+class SinglyLL:
+    def __init__(self,head=None):
+        self.head=head
+    def add(self,value):
+        temp=Nodes(value)
+        if self.head==None:
+            self.head=temp
+        else:
+            t1=self.head
+            while t1.next!=None:
+                t1=t1.next
+            t1.next=temp
+    def OddEven(self):
+        odd_head=Nodes(0)
+        even_head=Nodes(0)
+        odd=odd_head
+        even=even_head
+        current=self.head
+        position=1
+        while current!=None:
+            if position%2==0:
+                odd.next=current
+                odd=odd.next
+            else:
+                even.next=current
+                even=even.next
+            current=current.next
+            position+=1
+        odd.next=even_head.next
+        even.next=None
+        return odd_head.next
+    def display(self):
+        t1=self.head
+        while t1!=None:
+            print(t1.info)
+            t1=t1.next
+a=SinglyLL()
+a.add(10)
+a.add(20)
+a.add(30)
+a.display()
