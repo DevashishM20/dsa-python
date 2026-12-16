@@ -1,0 +1,50 @@
+class Nodes:
+    def __init__(self,info,next=None):
+        self.info=info
+        self.next=next
+
+class SinglyLL:
+    def __init__(self,head=None):
+        self.head=head
+    def add(self,value):
+        temp=Nodes(value)
+        if self.head==None:
+            self.head=temp
+        else:
+            t1=self.head
+            while t1.next!=None:
+                t1=t1.next
+            t1.next=temp
+    def Split(self,k):
+        lenght=0
+        current=self.head
+        while current!=None:
+            lenght+=1
+            current=current.next
+        base=lenght//k
+        extra=lenght%k
+        result=[]
+        current=self.head
+        for i in range(k):
+            part_size=base
+            if extra>0:
+                part_size += 1
+                extra -= 1
+            part_head=current
+            for j in range(part_size-1):
+                current=current.next
+            next_part = current.next
+        current.next = None
+        current = next_part
+        result.append(part_head)
+
+    def display(self):
+        t1=self.head
+        while t1!=None:
+            print(t1.info)
+            t1=t1.next
+a=SinglyLL()
+a.add(10)
+a.add(20)
+a.add(30)
+a.display()
