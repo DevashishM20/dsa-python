@@ -27,6 +27,24 @@ class SingleLL:
             t1 = t1.next
         t1.next = self.head
         a = SingleLL()
+    def rotate(self,k):
+        if self.head == None or self.head.next == None:
+            return
+        lenght=0
+        tail=self.head
+        while tail.head!=None:
+            tail=tail.next
+            lenght+=1
+        k=k%lenght
+        if k==0:
+            return
+        steps=lenght-k-1
+        tail.next=self.head
+        for i in range(steps):
+            new_tail = new_tail.next
+        new_head = new_tail.next
+        new_tail.next = None
+        self.head = new_head
 a=SingleLL()
 a.add(10)
 a.add(20)
