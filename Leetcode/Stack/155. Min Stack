@@ -1,0 +1,18 @@
+class stack:
+    def __init__(self):
+        self.s=[]
+        self.min_stack = []
+    def push(self,value):
+        self.s.append(value)
+        if not self.min_stack:
+            self.min_stack.append(value)
+        else:
+            self.min_stack.append(min(value, self.min_stack[-1]))
+    
+    def pop(self):
+        self.s.pop()
+        self.min_stack.pop()
+    def top(self):
+        return self.s[-1]
+    def getMin(self):
+        return min(self.s)
