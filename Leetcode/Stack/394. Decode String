@@ -1,0 +1,38 @@
+class stack:
+    def __init__(self):
+        self.s=[]
+    def lenght(self):
+        return len(self.s)
+    def push(self,value):
+        self.s.insert(0,value)
+    def pop(self):
+        if len(self.s)==0:
+            raise Exception("Stack is empty")
+        else:
+            return self.s.pop(0)
+    def peek(self):
+        if len(self.s)==0:
+            raise Exception("stack is empty")
+        else:
+            raise self.s[0]
+    def Decode(self,s):
+        nstack=[]
+        sstack=[]
+        cstring=""
+        cnum=""
+        for chr in s:
+            if chr.isdigit():
+                cnum=cnum*10+int(chr)
+            elif chr=="[":
+                nstack.append(cnum)
+                sstack.append(cstring)
+                cnum=0
+                cstring=""
+            elif chr=="]":
+                num=nstack.pop()
+                pstring=sstack.pop()
+                cstring=pstring+cstring*num
+            else:
+                cstring+=chr
+        return cstring
+
