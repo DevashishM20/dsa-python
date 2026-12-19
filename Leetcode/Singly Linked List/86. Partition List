@@ -1,0 +1,40 @@
+class Nodes:
+    def __init__(self,info,next=None):
+        self.info=info
+        self.next=next
+class SingleLL:
+    def __init__(self,head=None):
+        self.head=head
+    def add(self,value):
+        temp=Nodes(value)
+        if self.head==None:
+            self.head=temp
+        else:
+            t1=self.head
+            while t1.next!=None:
+                t1=t1.next
+            t1.next=temp
+    def display(self):
+        t1=self.head
+        while t1!=None:
+            print(t1.info)
+            t1=t1.next
+    def partision(self,x):
+        small=Nodes(0)
+        large=Nodes(0)
+        current=self.head
+        while current!=None:
+            if current.info<x:
+                small.next=current
+                small=small.next
+            else:
+                large.next=current
+                large=large.next
+                current=current.next
+a=SingleLL()
+a.add(10)            
+a.add(20)            
+a.add(30)            
+a.display()
+a.swap()
+a.display()
