@@ -1,0 +1,33 @@
+class stack:
+    def __init__(self):
+        self.s=[]
+    def lenght(self):
+        return len(self.s)
+    def push(self,value):
+        self.s.insert(0,value)
+    def peek(self):
+        if len(self.s)==0:
+            raise Exception("stack is empty")
+        else:
+            return self.s[0]
+    def pop(self):
+        if len(self.s)==0:
+            raise Exception("Stack is empty")
+        else:
+            return self.s.pop(0)
+    def calPoints(self, operations):
+        stack=[]
+        for op in operations:
+            if op=="C":
+                stack.pop()
+            elif op=="D":
+                stack.append(stack[-1]*2)
+            elif op=="+":
+                stack.append(stack[-1] + stack[-2])
+            else:
+                stack.append(int(op))
+        return sum(stack)
+a=stack()
+a.push(5)
+a.push(2)
+print(a.peek())
