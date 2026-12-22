@@ -1,0 +1,29 @@
+class stack:
+    def __init__(self):
+        self.s=[]
+    def lenght(self):
+        return len(self.s)
+    def push(self,value):
+        self.s.insert(0,value)
+    def pop(self):
+        if len(self.s)==0:
+            raise Exception("Stack is empty")
+        else:
+            return self.s.pop(0)
+    def peek(self):
+        if len(self.s)==0:
+            raise Exception("stack is empty")
+        else:
+            raise self.s[0]
+    def Next(self,nums):
+        n=len(nums)
+        result=[-1]*n
+        stack=[]
+        for i in range(2*n):
+            current=nums[i%n]
+            while stack and nums[stack[-1]]<current:
+                index = stack.pop()
+                result[index] = current
+            if i<n:
+                stack.append(i)
+        return result
