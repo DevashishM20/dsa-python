@@ -1,0 +1,14 @@
+import numpy as np
+
+rows = int(input("Enter number of rows: "))
+cols = int(input("Enter number of columns: "))
+
+print("Enter elements of Matrix A:")
+A = np.array([[int(input()) for j in range(cols)] for i in range(rows)])
+
+print("Enter elements of Matrix B:")
+B = np.array([[int(input()) for j in range(cols)] for i in range(rows)])
+
+print("Addition:\n", np.add(A, B))
+print("Subtraction:\n", np.subtract(A, B))
+print("Multiplication:\n", np.dot(A, B))
