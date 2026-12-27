@@ -1,0 +1,9 @@
+s="anagram"
+t="nagaram"
+if len(s)!=len(t):
+    print("not anagram")
+else:
+    if sorted(s)==sorted(t):
+        print("is anagram")
+    else:
+        print("no")
